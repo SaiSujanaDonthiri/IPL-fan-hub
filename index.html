@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chennai Super Kings - Official Fan Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script> <!-- FontAwesome for icons -->
+    <style>
+        /* Custom styles for uniqueness */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #F7B500 0%, #003366 100%);
+            min-height: 100vh;
+        }
+        .hero-bg {
+            background: url('https://pbs.twimg.com/media/FxN5cBHakAA-cec.jpg') center/cover no-repeat;
+            background-attachment: fixed;
+        }
+        .fade-in {
+            opacity: 1;
+            animation: fadeIn 1s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+        }
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        .navbar {
+            background: linear-gradient(to right, #003366, #F7B500);
+        }
+        .btn-csk {
+            background: #F7B500;
+            color: #003366;
+            transition: background 0.3s ease;
+        }
+        .btn-csk:hover {
+            background: #003366;
+            color: #F7B500;
+        }
+        .poll-vote {
+            display: none;
+        }
+        .chart {
+            width: 100%;
+            height: 200px;
+            background: #f0f0f0;
+            border-radius: 10px;
+            margin: 10px 0;
+        }
+        .forum-post {
+            border: 1px solid #ddd;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+        }
+        .section {
+            display: none;
+        }
+        .active {
+            display: block;
+        }
+    </style>
+</head>
+<body class="text-white mb-0 pb-0">
+    <!-- Navigation -->
+    <nav class="navbar sticky top-0 z-50 shadow-lg">
+        <div class="container mx-auto px-6 py-3 flex justify-between items-center">
+            <a href="#" id="nav-home" class="text-2xl font-bold">Chennai Super Kings</a>
+            <div class="space-x-4 hidden md:flex">
+                <a href="#" id="nav-home" class="nav-link hover:text-gray-300" data-section="home">Home</a>
+                <a href="#" id="nav-about" class="nav-link hover:text-gray-300" data-section="about">About</a>
+                <a href="#" id="nav-schedule" class="nav-link hover:text-gray-300" data-section="schedule">Schedule</a>
+                <a href="#" id="nav-players" class="nav-link hover:text-gray-300" data-section="players">Players</a>
+                <a href="#" id="nav-stats" class="nav-link hover:text-gray-300" data-section="stats">Stats</a>
+                <a href="#" id="nav-news" class="nav-link hover:text-gray-300" data-section="news">News</a>
+                <a href="#" id="nav-engagement" class="nav-link hover:text-gray-300" data-section="engagement">Fan Engagement</a>
+            </div>
+            <button id="mobile-menu-btn" class="md:hidden"><i class="fas fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden bg-gray-800 p-4">
+        <a href="#" class="nav-link block py-2" data-section="home">Home</a>
+        <a href="#" class="nav-link block py-2" data-section="about">About</a>
+        <a href="#" class="nav-link block py-2" data-section="schedule">Schedule</a>
+        <a href="#" class="nav-link block py-2" data-section="players">Players</a>
+        <a href="#" class="nav-link block py-2" data-section="stats">Stats</a>
+        <a href="#" class="nav-link block py-2" data-section="news">News</a>
+        <a href="#" class="nav-link block py-2" data-section="engagement">Fan Engagement</a>
+    </div>
+
+    <!-- Home Section -->
+    <section id="home" class="section active fade-in py-20 bg-gray-900">
+        <div class="hero-bg min-h-screen flex items-center justify-center text-center px-6">
+            <div class="bg-black bg-opacity-50 p-10 rounded-lg max-w-4xl">
+                <h1 class="text-5xl md:text-7xl font-extrabold mb-4">Whistle Podu</h1>
+                <p class="text-xl mb-6">Welcome to the Official Fan Hub of Chennai Super Kings.</p>
+                <div class="mb-6">
+                    <img src="https://sportsmintmedia.com/wp-content/uploads/2023/04/IPL-2023-Sponsors-Watch_-Chennai-Super-Kings-2.jpg" alt="Chennai Super Kings 2025 team lineup in vibrant yellow and blue uniforms posing confidently at Chepauk Stadium with Indian tricolor and enthusiastic fans in the background celebrating their championship legacy" class="mx-auto rounded-lg shadow-lg" />
+                </div>
+                <button class="btn-csk px-8 py-3 rounded-full font-semibold" onclick="showSection('about')">Discover More</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section py-20 bg-gray-900 text-white">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-4xl font-bold mb-8">About Chennai Super Kings</h2>
+            <p class="text-xl mb-6">Chennai Super Kings was established in 2008.
+
+The Super Kings are the joint-most successful IPL franchise, having won five IPL titles. It has also appeared in ten finals and qualified for the playoff stages 12 times, the most amongst the IPL teams. The franchise has also won the Champions League Twenty20 twice in 2010 and 2014. The team is currently captained by M S Dhoni and coached by Stephen Fleming.</p>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="bg-white text-black p-6 rounded-lg card-hover">
+                    <i class="fas fa-trophy text-4xl text-yellow-500 mb-4"></i>
+                    <img src="https://s01.sgp1.cdn.digitaloceanspaces.com/article/190723-rtczrxzjzi-1685420123.jpg" alt="Achievements" class="rounded mb-4" />
+                    <h3 class="text-xl font-semibold">Achievements</h3>
+                    <p>5 IPL Titles, including back-to-back in 2010-11 and 2023-24. Aiming for more in 2025 with a formidable squad.</p>
+                </div>
+                <div class="bg-white text-black p-6 rounded-lg card-hover">
+                    <i class="fas fa-users text-4xl text-blue-500 mb-4"></i>
+                    <img src="https://staticg.sportskeeda.com/editor/2022/12/a8ecd-16717074907254-1920.jpg" alt="Team spirit" class="rounded mb-4" />
+                    <h3 class="text-xl font-semibold">Team Spirit</h3>
+                    <p>Led by icons like MSD and with players like Jadeja and Conway, CSK embodies resilience, flair, and strategic brilliance. Age is just a number!</p>
+                </div>
+                <div class="bg-white text-black p-6 rounded-lg card-hover">
+                    <img src="https://www.hindustantimes.com/ht-img/img/2024/03/03/1600x900/India-IPL-Cricket-39_1685202074336_1709449772527.jpg" alt="MS Dhoni as CSK 2025 captain lifting the IPL trophy with players in yellow uniforms celebrating in a jubilant pose at the stadium with fireworks exploding above and crowd roaring in approval" class="rounded mb-4" />
+                    <h3 class="text-xl font-semibold">Iconic Captain</h3>
+                    <p>Mahendra Singh Dhoni: The Finisher, the leader who redefined cricket and continues to inspire the team into 2025.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Match Schedule Section -->
+    <section id="schedule" class="section py-20 bg-gray-800 text-white">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center mb-8">Match Schedule</h2>
+            <div class="mb-6 text-center">
+                <button class="btn-csk px-4 py-2 mr-4 rounded" id="filter-upcoming">Upcoming</button>
+                <button class="btn-csk px-4 py-2 rounded" id="filter-past">Past</button>
+            </div>
+            <div id="matches">
+                <!-- Upcoming Matches -->
+                <div class="match upcoming bg-white text-black p-6 rounded-lg mb-4 card-hover">
+                    <h3>CSK vs RCB - March 15, 2025</h3>
+                    <p>Venue: M. Chinnaswamy Stadium, Bengaluru</p>
+                    <p>Time: 7:30 PM</p>
+                </div>
+                <div class="match upcoming bg-white text-black p-6 rounded-lg mb-4 card-hover">
+                    <h3>CSK vs SRH - March 18, 2025</h3>
+                    <p>Venue: Rajiv Gandhi International Stadium, Hyderabad</p>
+                    <p>Time: 3:30 PM</p>
+                </div>
+                <!-- Past Matches (Simulated for 2025 Season) -->
+                <div class="match past bg-gray-200 text-black p-6 rounded-lg mb-4 card-hover hidden">
+                    <h3>Punjab Kings vs CSK - March 10, 2025</h3>
+                    <p>Result: CSK won by 35 runs</p>
+                    <p>Venue: DY Patil Stadium, Mumbai</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Player Profiles Section -->
+    <section id="players" class="section py-20 bg-gray-900 text-white">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center mb-8">Player Profiles - CSK 2025 Squad</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-white text-black p-6 rounded-lg card-hover">
+                    <img src="https://tse1.mm.bing.net/th/id/OIP.T5ElHoRwuxM2lO7_S2YWGQHaHa?pid=Api&P=0&h=180" alt="MS Dhoni in Chennai Super Kings yellow uniform as 2025 captain, batting stance with focused expression and gloves on, cricket bat in hand, against a stadium backdrop with crowd visible" class="rounded-full w-32 h-32 mx-auto mb-4" />
+                    <h3 class="text-xl font-semibold text-center">MS Dhoni (Captain)</h3>
+                    <p class="text-center">Role: Wicketkeeper-Batsman</p>
+                    <p class="text-center">Batting: Right-hand bat | Bowling: Right-arm medium</p>
+                    <p class="text-center">Age: 43</p>
+                    <p class="text-center">Matches: Over 230 | Runs: Over 5000</p>
+                </div>
+                <div class="bg-white text-black p-6 rounded-lg card-hover">
+                    <img src="https://images.lifestyleasia.com/wp-content/uploads/sites/7/2025/04/01101215/ruturaj-gaikwad-net-worth.jpg" alt="Ruturaj Gaikwad in CSK yellow jersey, aggressive batting pose with helmet on, cricket bat ready to strike, dynamic action shot on a sunny field" class="rounded-full w-32 h-32 mx-auto mb-4" />
+                    <h3 class="text-xl font-semibold text-center">Ruturaj Gaikwad</h3>
+                    <p class="text-center">Role: Batsman</p>
+                    <p class="text-center">Batting: Right-hand bat</p>
+                    <p class="text-center">Age: 26</p>
+                    <p class="text-center">Matches: 67 | Runs: 1889 </p>
+                </div>
+                <div class="bg-white text-black p-6 rounded-lg card-hover">
+                    <img src="https://documents.iplt20.com/ipl/IPLHeadshot2023/601.png" alt="Devon Conway in CSK uniform as wicketkeeper-batter, wearing gloves and pads, calm batting stance with bat, New Zealand cricketer background implied with team colors" class="rounded-full w-32 h-32 mx-auto mb-4" />
+                    <h3 class="text-xl font-semibold text-center">Devon Conway</h3>
+                    <p class="text-center">Role: Wicketkeeper-Batter</p>
+                    <p class="text-center">Batting: Left-hand bat</p>
+                    <p class="text-center">Age: 30</p>
+                    <p class="text-center">Matches: 29 | Runs: 1080</p>
+                </div>
+                <div class="bg-white text-black p-6 rounded-lg card-hover">
+                    <img src="https://documents.iplt20.com/ipl/IPLHeadshot2024/46.png" alt="Ravindra Jadeja in CSK yellow colors, all-rounder pose with ball in hand for bowling, spinning action with focus on delivery stride" class="rounded-full w-32 h-32 mx-auto mb-4" />
+                    <h3 class="text-xl font-semibold text-center">Ravindra Jadeja</h3>
+                    <p class="text-center">Role: All-rounder</p>
+                    <p class="text-center">Batting: Left-hand bat | Bowling: Slow Left-arm Orthodox</p>
+                    <p class="text-center">Age: 35</p>
+                    <p class="text-center">Matches: 254 | Runs: 3260 | Wickets: 170</p>
+                </div>
+                <div class="bg-white text-black p-6 rounded-lg card-hover">
+                    <img src="https://documents.iplt20.com/ipl/IPLHeadshot2022/5431.png" alt="Shivam Dube in CSK kit, power-hitting batsman and medium pacer pose with bat raised, muscular build and ready-to-attack expression" class="rounded-full w-32 h-32 mx-auto mb-4" />
+                    <h3 class="text-xl font-semibold text-center">Shivam Dube</h3>
+                    <p class="text-center">Role: All-rounder</p>
+                    <p class="text-center">Batting: Right-hand bat | Bowling: Right-arm medium</p>
+                    <p class="text-center">Age: 29</p>
+                    <p class="text-center">Matches: 79 | Runs: 1859 | Wickets: 5</p>
+                </div>
+                <div class="bg-white text-black p-6 rounded-lg card-hover">
+                    <img src="https://documents.iplt20.com/ipl/IPLHeadshot2024/1014.png" alt="Matheesha Pathirana in CSK yellow uniform, Sri Lankan fast bowler in fast-paced delivery motion, ball midway in throw, intense look" class="rounded-full w-32 h-32 mx-auto mb-4" />
+                    <h3 class="text-xl font-semibold text-center">Matheesha Pathirana</h3>
+                    <p class="text-center">Role: Bowler</p>
+                    <p class="text-center">Batting: Right-hand bat | Bowling: Right-arm fast</p>
+                    <p class="text-center">Age: 23</p>
+                    <p class="text-center">Matches: 32 | Wickets: 47</p>
+                </div>
+                <div class="bg-white text-black p-6 rounded-lg card-hover">
+                    <img src="https://documents.iplt20.com/ipl/IPLHeadshot2025/188.png" alt="Rahul Tripathi in CSK jersey, experienced middle-order batsman stance with bat, relaxed posture and team colors visible" class="rounded-full w-32 h-32 mx-auto mb-4" />
+                    <h3 class="text-xl font-semibold text-center">Rahul Tripathi</h3>
+                    <p class="text-center">Role: Batter</p>
+                    <p class="text-center">Batting: Right-hand bat</p>
+                    <p class="text-center">Age: 32</p>
+                    <p class="text-center">Matches: 90 | Runs: 2236</p>
+                </div>
+                <div class="bg-white text-black p-6 rounded-lg card-hover">
+                    <img src="https://documents.iplt20.com/ipl/IPLHeadshot2024/724.png" alt="Rachin Ravindra in New Zealand cricket gear borrowed for CSK, all-rounder with bat and ball, versatile player expression" class="rounded-full w-32 h-32 mx-auto mb-4" />
+                    <h3 class="text-xl font-semibold text-center">Rachin Ravindra</h3>
+                    <p class="text-center">Role: All-rounder</p>
+                    <p class="text-center">Batting: Right-hand bat | Bowling: Right-arm off-spin</p>
+                    <p class="text-center">Age: 26</p>
+                    <p class="text-center">Matches: 10| Runs: 222</p>
+                </div>
+                <div class="bg-white text-black p-6 rounded-lg card-hover">
+                    <img src="https://documents.iplt20.com/ipl/IPLHeadshot2025/45.png" alt="Ravichandran Ashwin in Indian team colors adapted for CSK, senior off-spinner in relaxed pose with ball, legend status" class="rounded-full w-32 h-32 mx-auto mb-4" />
+                    <h3 class="text-xl font-semibold text-center">Ravichandran Ashwin</h3>
+                    <p class="text-center">Role: All-rounder</p>
+                    <p class="text-center">Batting: Right-hand bat | Bowling: Right-arm off-spin</p>
+                    <p class="text-center">Age: 37</p>
+                    <p class="text-center">Matches: 221 | Runs: 833 | Wickets: 187</p>
+                </div>
+                <div class="bg-white text-black p-6 rounded-lg card-hover">
+                    <img src="https://documents.iplt20.com/ipl/IPLHeadshot2025/975.png" alt="Noor Ahmed in Afghanistan team attire for CSK, young orthodox spinner with ball in hand, promising look" class="rounded-full w-32 h-32 mx-auto mb-4" />
+                    <h3 class="text-xl font-semibold text-center">Noor Ahmed</h3>
+                    <p class="text-center">Role: Bowler</p>
+                    <p class="text-center">Batting: Right-hand bat | Bowling: Left-arm orthodox spin</p>
+                    <p class="text-center">Age: 21</p>
+                    <p class="text-center">Matches: 37| Runs: 20 | Wickets: 48</p>
+                </div>
+                <div class="bg-white text-black p-6 rounded-lg card-hover">
+                    <img src="https://documents.iplt20.com/ipl/IPLHeadshot2025/8.png" alt="Khaleel Ahmed in Indian pace bowling kit for CSK, left-arm fast medium bowler releasing ball with speed" class="rounded-full w-32 h-32 mx-auto mb-4" />
+                    <h3 class="text-xl font-semibold text-center">Khaleel Ahmed</h3>
+                    <p class="text-center">Role: Bowler</p>
+                    <p class="text-center">Batting: Right-hand bat | Bowling: Left-arm fast medium</p>
+                    <p class="text-center">Age: 28</p>
+                    <p class="text-center">Matches: 71 | Runs: 2 | Wickets: 89</p>
+                </div>
+                <div class="bg-white text-black p-6 rounded-lg card-hover">
+                    <img src="https://documents.iplt20.com/ipl/IPLHeadshot2025/215.png" alt="Deepak Hooda in CSK uniform, batting all-rounder in middle-order stance with bat" class="rounded-full w-32 h-32 mx-auto mb-4" />
+                    <h3 class="text-xl font-semibold text-center">Deepak Hooda</h3>
+                    <p class="text-center">Role: Batting All-rounder</p>
+                    <p class="text-center">Batting: Right-hand bat | Bowling: Right-arm offbreak</p>
+                    <p class="text-center">Age: 30</p>
+                    <p class="text-center">Matches: 118 | Runs: 1496 | Wickets: 10</p>
+                </div>
+                <div class="bg-white text-black p-6 rounded-lg card-hover">
+                    <img src="https://documents.iplt20.com/ipl/IPLHeadshot2025/138.png" alt="Sam Curran in CSK yellow, English all-rounder in fabulous pose with ball and bat, captain potential" class="rounded-full w-32 h-32 mx-auto mb-4" />
+                    <h3 class="text-xl font-semibold text-center">Sam Curran</h3>
+                    <p class="text-center">Role: All-rounder</p>
+                    <p class="text-center">Batting: Left-hand bat | Bowling: Left-arm medium fast</p>
+                    <p class="text-center">Age: 26</p>
+                    <p class="text-center">Matches: 64 | Runs: 997 | Wickets: 59</p>
+                </div>
+                <div class="bg-white text-black p-6 rounded-lg card-hover">
+                    <img src="https://documents.iplt20.com/ipl/IPLHeadshot2025/192.png" alt="Shreyas Gopal in Indian domestic kit for CSK, leg-spinner in bowling motion" class="rounded-full w-32 h-32 mx-auto mb-4" />
+                    <h3 class="text-xl font-semibold text-center">Shreyas Gopal</h3>
+                    <p class="text-center">Role: All-rounder</p>
+                    <p class="text-center">Batting: Right-hand bat | Bowling: Legbreak</p>
+                    <p class="text-center">Age: 31</p>
+                    <p class="text-center">Matches: 49 | Runs: 180 | Wickets: 49</p>
+                </div>
+                <div class="bg-white text-black p-6 rounded-lg card-hover">
+                    <img src="https://documents.iplt20.com/ipl/IPLHeadshot2025/3558.png" alt="Vansh Bedi in CSK colors, young wicketkeeper-batsman in uniform with pads" class="rounded-full w-32 h-32 mx-auto mb-4" />
+                    <h3 class="text-xl font-semibold text-center">Vansh Bedi</h3>
+                    <p class="text-center">Role: Wicketkeeper-Batsman</p>
+                    <p class="text-center">Batting: Right-hand bat | Bowling: -</p>
+                    <p class="text-center">Age: 24</p>
+                    <p class="text-center">Matches: N/A | Runs: N/A | Wickets: N/A</p>
+                </div>
+                <div class="bg-white text-black p-6 rounded-lg card-hover">
+                    <img src="https://documents.iplt20.com/ipl/IPLHeadshot2025/3157.png" alt="Andre Siddarth in CSK kit, young emerging batsman in batting pose" class="rounded-full w-32 h-32 mx-auto mb-4" />
+                    <h3 class="text-xl font-semibold text-center">Andre Siddarth</h3>
+                    <p class="text-center">Role: Batter</p>
+                    <p class="text-center">Batting: Right-hand bat | Bowling: -</p>
+                    <p class="text-center">Age: 21</p>
+                    <p class="text-center">Matches: N/A | Runs: N/A | Wickets: N/A</p>
+                </div>
+                <div class="bg-white text-black p-6 rounded-lg card-hover">
+                    <img src="https://documents.iplt20.com/ipl/IPLHeadshot2025/146.png" alt="Kamlesh Nagarkoti in CSK yellow, young Indian fast bowler in delivery action" class="rounded-full w-32 h-32 mx-auto mb-4" />
+                    <h3 class="text-xl font-semibold text-center">Kamlesh Nagarkoti</h3>
+                    <p class="text-center">Role: Bowler</p>
+                    <p class="text-center">Batting: Right-hand bat | Bowling: Right-arm fast</p>
+                    <p class="text-center">Age: 25</p>
+                    <p class="text-center">Matches: 12 | Runs: 22 | Wickets: 5</p>
+                </div>
+                <div class="bg-white text-black p-6 rounded-lg card-hover">
+                    <img src="https://documents.iplt20.com/ipl/IPLHeadshot2025/2256.png" alt="Gurjapneet Singh in domestic Indian kit for CSK, medium fast bowler pose" class="rounded-full w-32 h-32 mx-auto mb-4" />
+                    <h3 class="text-xl font-semibold text-center">Gurjapneet Singh</h3>
+                    <p class="text-center">Role: Bowler</p>
+                    <p class="text-center">Batting: Right-hand bat | Bowling: Right-arm medium fast</p>
+                    <p class="text-center">Age: 24</p>
+                    <p class="text-center">Matches: N/A | Runs: N/A | Wickets: N/A</p>
+                </div>
+                <div class="bg-white text-black p-6 rounded-lg card-hover">
+                    <img src="https://documents.iplt20.com/ipl/IPLHeadshot2025/1216.png" alt="Jamie Overton in CSK uniform, English fast bowler with quick delivery motion" class="rounded-full w-32 h-32 mx-auto mb-4" />
+                    <h3 class="text-xl font-semibold text-center">Jamie Overton</h3>
+                    <p class="text-center">Role: Bowler</p>
+                    <p class="text-center">Batting: Right-hand bat | Bowling: Right-arm fast</p>
+                    <p class="text-center">Age: 29</p>
+                    <p class="text-center">Matches: 3 | Runs: 15 | Wickets: N/A</p>
+                </div>
+                <div class="bg-white text-black p-6 rounded-lg card-hover">
+                    <img src="https://documents.iplt20.com/ipl/IPLHeadshot2025/633.png" alt="Nathan Ellis in overseas kit for CSK, Australian fast bowler in action" class="rounded-full w-32 h-32 mx-auto mb-4" />
+                    <h3 class="text-xl font-semibold text-center">Nathan Ellis</h3>
+                    <p class="text-center">Role: Bowler</p>
+                    <p class="text-center">Batting: Right-hand bat | Bowling: Right-arm fast</p>
+                    <p class="text-center">Age: 27</p>
+                    <p class="text-center">Matches: 17 | Runs: N/A | Wickets: 19</p>
+                </div>
+                <div class="bg-white text-black p-6 rounded-lg card-hover">
+                    <img src="https://documents.iplt20.com/ipl/IPLHeadshot2024/91.png" alt="Deepak Chahar in CSK yellow, experienced medium fast pacer in bowling stride" class="rounded-full w-32 h-32 mx-auto mb-4" />
+                    <h3 class="text-xl font-semibold text-center">Deepak Chahar</h3>
+                    <p class="text-center">Role: Bowler</p>
+                    <p class="text-center">Batting: Right-hand bat | Bowling: Right-arm medium fast</p>
+                    <p class="text-center">Age: 31</p>
+                    <p class="text-center">Matches: 95 | Runs: 117 | Wickets: 88</p>
+                </div>
+                <div class="bg-white text-black p-6 rounded-lg card-hover">
+                    <img src="https://documents.iplt20.com/ipl/IPLHeadshot2025/3559.png" alt="Ramakrishna Ghosh in Indian domestic gear for CSK, medium pace bowler" class="rounded-full w-32 h-32 mx-auto mb-4" />
+                    <h3 class="text-xl font-semibold text-center">Ramakrishna Ghosh</h3>
+                    <p class="text-center">Role: Bowler</p>
+                    <p class="text-center">Batting: Right-hand bat | Bowling: Right-arm medium</p>
+                    <p class="text-center">Age: 26</p>
+                    <p class="text-center">Matches: N/A | Runs: N/A | Wickets: N/A</p>
+                </div>
+                <div class="bg-white text-black p-6 rounded-lg card-hover">
+                    <img src="https://documents.iplt20.com/ipl/IPLHeadshot2025/1486.png" alt="Urvil Patel in CSK uniform, wicketkeeper with pads and gloves" class="rounded-full w-32 h-32 mx-auto mb-4" />
+                    <h3 class="text-xl font-semibold text-center">Urvil Patel</h3>
+                    <p class="text-center">Role: Wicketkeeper</p>
+                    <p class="text-center">Batting: Right-hand bat | Bowling: -</p>
+                    <p class="text-center">Age: 25</p>
+                    <p class="text-center">Matches: 3 | Runs: 68 | Wickets: N/A</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Statistics Section -->
+<section id="stats" class="section py-20 bg-gray-800 text-white">
+    <div class="container mx-auto px-6">
+        <h2 class="text-4xl font-bold text-center mb-8">Team Statistics</h2>
+        <div class="grid md:grid-cols-2 gap-6">
+            <div class="bg-white text-black p-6 rounded-lg card-hover">
+                <h3 class="text-xl font-semibold mb-4">Batting Averages</h3>
+                <p>Average: 29.1 | Strike Rate: 136.7 (2025 Projections)</p>
+            </div>
+            <div class="bg-white text-black p-6 rounded-lg card-hover">
+                <h3 class="text-xl font-semibold mb-4">Bowling Economy</h3>
+                <p>Average: 25.8 | Economy: 8.2 (2025 Projections)</p>
+            </div>
+        </div>
+        <p class="text-center mt-6">
+            Win Percentage: Targeting 60%+ | Total Matches: 14 (2025 Season)
+        </p>
+    </div>
+</section>
+
+
+    <!-- News & Updates Section -->
+    <section id="news" class="section py-20 bg-gray-900 text-white">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center mb-8">News & Updates</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-white text-black p-6 rounded-lg card-hover">
+                    <img src="https://img.theweek.in/content/dam/week/week/news/sports/images/2025/3/22/csk.jpg" alt="Chennai Super Kings 2025 players including MS Dhoni in practice nets with cone drills and bowling machine at team training facility" class="rounded mb-4" />
+                    <h3 class="text-xl font-semibold">CSK Gear Up for IPL 2025</h3>
+                    <p>Intense preparatory camps underway. MS Dhoni inspires new signings like Conway and Ravindra.</p>
+                    <p class="text-sm text-gray-600">March 1, 2025</p>
+                </div>
+                <div class="bg-white text-black p-6 rounded-lg card-hover">
+                    <img src="https://library.sportingnews.com/styles/twitter_card_120x120/s3/2023-05/CSK%20trophy%20lift%20053023.jpg?itok=mVqEcLmI" alt="IPL 2025 trophy close-up with banner and CSK logo embedded, fireworks in background representing future wins" class="rounded mb-4" />
+                    <h3 class="text-xl font-semibold">CSK's Squad Analysis</h3>
+                    <p>In-depth look at the 23-man squad, balancing youth and experience for title defense.</p>
+                    <p class="text-sm text-gray-600">February 28, 2025</p>
+                </div>
+                <div class="bg-white text-black p-6 rounded-lg card-hover">
+                    <img src="https://www.livemint.com/lm-img/img/2023/05/15/600x338/FwG5k9RakAAla1q_1684117588704_1684117594999.jfif" alt="Fan meet event with CSK 2025 players signing autographs and taking photos with supporters in a lively setting" class="rounded mb-4" />
+                    <h3 class="text-xl font-semibold">Fan Meet & Greet Scheduled</h3>
+                    <p>Join us for an exclusive event with new recruits. Get personalized memorabilia!</p>
+                    <p class="text-sm text-gray-600">March 5, 2025</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fan Engagement Section -->
+    <section id="engagement" class="section py-20 bg-gray-800 text-white">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-4xl font-bold mb-8">Fan Engagement</h2>
+            <!-- Poll -->
+            <div class="bg-white text-black p-6 rounded-lg mb-8 card-hover">
+                <h3 class="text-xl font-semibold mb-4">Poll: Who's Your Favorite CSK 2025 Player?</h3>
+                <div class="space-y-2">
+                    <label><input type="radio" name="poll" value="Dhoni"> MS Dhoni</label>
+                    <label><input type="radio" name="poll" value="Jadeja"> Ravindra Jadeja</label>
+                    <label><input type="radio" name="poll" value="Conway"> Devon Conway</label>
+                </div>
+                <button id="submit-poll" class="btn-csk px-4 py-2 mt-4 rounded">Vote</button>
+                <div id="poll-results" class="mt-4 poll-vote">Dhoni: 60%, Jadeja: 25%, Conway: 15%</div>
+            </div>
+            <!-- Simplified Forum -->
+            <div class="bg-white text-black p-6 rounded-lg mb-8 card-hover">
+                <h3 class="text-xl font-semibold mb-4">Forum: Share Your Thoughts on 2025 Squad</h3>
+                <textarea id="forum-input" class="w-full border p-2 mb-2" placeholder="What's your take on the new players...?"></textarea>
+                <button id="submit-comment" class="btn-csk px-4 py-2 rounded">Post Comment</button>
+                <div id="comments"> <!-- Comments will be appended here --></div>
+            </div>
+            <!-- Social Integration -->
+            <div>
+                <h3 class="text-xl font-semibold mb-4">Follow Us on Social Media</h3>
+                <div class="flex justify-center space-x-4">
+                    <a href="https://twitter.com/ChennaiIPL" target="_blank"><i class="fab fa-twitter text-3xl hover:text-blue-400"></i></a>
+                    <a href="https://www.instagram.com/chennaisuperkings" target="_blank"><i class="fab fa-instagram text-3xl hover:text-pink-400"></i></a>
+                    <a href="https://www.facebook.com/ChennaiSuperKings" target="_blank"><i class="fab fa-facebook text-3xl hover:text-blue-600"></i></a>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 py-6 text-center text-white">
+        <div class="container mx-auto px-6">
+            <p>© Chennai Super Kings Fan Hub.</p>
+
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+
+        // Section navigation
+        function showSection(sectionId) {
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById(sectionId).classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        // Add event listeners to nav links
+        const navLinks = document.querySelectorAll('.nav-link');
+        navLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                const sectionId = this.getAttribute('data-section');
+                showSection(sectionId);
+                // Close mobile menu if open
+                if (!document.getElementById('mobile-menu').classList.contains('hidden')) {
+                    document.getElementById('mobile-menu').classList.add('hidden');
+                }
+            });
+        });
+
+        // Match filter
+        document.getElementById('filter-upcoming').addEventListener('click', function() {
+            document.querySelectorAll('.match').forEach(function(el) {
+                el.classList.add('hidden');
+            });
+            document.querySelectorAll('.match.upcoming').forEach(function(el) {
+                el.classList.remove('hidden');
+            });
+        });
+        document.getElementById('filter-past').addEventListener('click', function() {
+            document.querySelectorAll('.match').forEach(function(el) {
+                el.classList.add('hidden');
+            });
+            document.querySelectorAll('.match.past').forEach(function(el) {
+                el.classList.remove('hidden');
+            });
+        });
+
+        // Poll submission
+        document.getElementById('submit-poll').addEventListener('click', function() {
+            document.getElementById('poll-results').classList.remove('poll-vote');
+            alert('Thanks for voting on CSK 2025!');
+        });
+
+        // Forum submission
+        document.getElementById('submit-comment').addEventListener('click', function() {
+            const comment = document.getElementById('forum-input').value;
+            if (comment) {
+                const div = document.createElement('div');
+                div.className = 'forum-post';
+                div.innerHTML = '<p><strong>You:</strong> ' + comment + '</p>';
+                document.getElementById('comments').appendChild(div);
+                document.getElementById('forum-input').value = '';
+            } else {
+                alert('Please enter a comment.');
+            }
+        });
+    </script>
+</body>
+</html>
+</content>
+</create_file>
+
